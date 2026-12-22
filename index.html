@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" data-propuesta="muro">
+<head>
+<meta charset="utf-8">
+<title>Dumish Muro en flor</title>
+<meta name="claude:search" content="Propuesta visual 3 para la floristería Dumish Blooms: una pared de flores de limpiapipas que se aparta con el mouse o el dedo alrededor del logo y cambia de color. Incluye inicio, tienda filtrada por color y un armador de ramo redondo visto desde arriba.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf2eb">
+<link rel="icon" href="comun/img/marca/favicon.ico">
+<link rel="preload" href="comun/fuentes/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="comun/base.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="en-portada">
+<header class="barra">
+  <a class="barra__marca" href="#inicio" aria-label="Dumish Blooms, inicio"><img src="comun/img/marca/logo-barra.webp" alt="" width="940" height="550"></a>
+  <nav aria-label="Principal"><a href="#tienda">Tienda</a><a href="#ramo"><span class="largo">Arma tu ramo</span><span class="corto">Tu ramo</span></a></nav>
+  <button type="button" data-carrito>Carrito <span class="barra__n">0</span></button>
+</header>
+
+<main>
+  <div data-vista="inicio">
+    <section class="muro" aria-labelledby="t-inicio">
+      <div class="muro__fijo">
+        <canvas id="muro" aria-hidden="true"></canvas>
+        <div class="muro__claro" id="claro">
+          <div class="logo" id="logo"></div>
+          <h1 id="t-inicio">Un detalle hecho para quedarse.</h1>
+          <a class="boton" href="#tienda" id="ver"><span>Ver arreglos</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg></a>
+          <div class="tonos" id="tonos" role="group" aria-label="Pinta el muro de un color"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="listos" aria-labelledby="t-listos">
+      <div class="listos__alto"><h2 id="t-listos">Arreglos listos</h2><div><p>Composiciones terminadas para cuando encuentras el regalo y simplemente sabes que es ese.</p><a class="enlace" href="#tienda">Explorar la tienda <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg></a></div></div>
+      <div class="nichos nichos--tres" id="destacados"></div>
+    </section>
+
+    <section class="redondo" aria-labelledby="t-redondo">
+      <canvas id="redondo" role="img" aria-label="Vista de tu ramo en curso, desde arriba"></canvas>
+      <div><h2 id="t-redondo">Tu ramo, visto desde arriba.</h2><p>Elige hasta siete flores. Se acomodan entre ellas y puedes moverlas hasta que te guste.</p><a class="boton" href="#ramo">Armar mi ramo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5"/></svg></a></div>
+    </section>
+
+    <section class="proceso" aria-labelledby="t-proceso">
+      <h2 id="t-proceso">Elegir un regalo puede ser sencillo.</h2>
+      <ol class="pasos">
+        <li><h3>Explora</h3><p>Revisa los arreglos listos, elige una flor individual o arma tu propio ramo.</p></li>
+        <li><h3>Confirma</h3><p>La confirmación llega personalmente por WhatsApp o correo. Pagas por transferencia o contraentrega.</p></li>
+        <li><h3>Sigue</h3><p>Consulta el avance con tu número de orden, sin necesidad de crear una cuenta.</p></li>
+      </ol>
+    </section>
+  </div>
+
+  <div data-vista="tienda" hidden>
+    <section class="friso" aria-labelledby="t-tienda"><canvas id="friso" aria-hidden="true"></canvas><h1 id="t-tienda">Tienda</h1></section>
+    <section class="tienda" aria-label="Arreglos">
+      <div class="tonos" id="filtros" role="group" aria-label="Filtrar por color"></div>
+      <p class="oculto" id="hallados" aria-live="polite"></p>
+      <div class="nichos" id="catalogo"></div>
+      <p class="nota">Nombres y precios de ejemplo.</p>
+    </section>
+  </div>
+
+  <div data-vista="ramo" hidden>
+    <section class="mesa" aria-labelledby="t-ramo">
+      <div class="mesa__lona"><canvas id="mesa" role="img" aria-label="Vista de tu ramo desde arriba. Usa los botones para cambiarlo."></canvas><p>Arrastra las flores para acomodarlas. Toca una para quitarla.</p></div>
+      <div class="mesa__opciones">
+        <div class="mesa__alto"><h1 id="t-ramo">Arma tu ramo</h1><button type="button" class="enlace" data-vacia>Vaciar</button></div>
+        <div class="fichas" data-conjuntos role="group" aria-label="Empezar con un ramo sugerido"></div>
+        <ul class="flores" data-flores></ul>
+        <div class="fichas" data-papeles role="group" aria-label="Papel"></div>
+        <div class="mesa__pie"><p><span class="precio" data-total></span><span data-cuenta aria-live="polite"></span></p><button type="button" class="boton" data-agrega-ramo>Agregar al carrito</button></div>
+        <p class="nota">Precio de ejemplo. Rosa, margarita, girasol, tulipán y lirio carmesí son ilustraciones; las demás flores son recortes de fotos del taller.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="pie__fila">
+    <img src="comun/img/marca/logo-blanco.svg" alt="Dumish Blooms, flores de limpiapipas" width="940" height="550">
+    <div><p>Floristería artesanal en línea. Quetzaltenango, Guatemala.</p><p>Demostración visual con precios de ejemplo.</p></div>
+    <nav aria-label="Pie de página"><a href="#tienda">Tienda</a><a href="#ramo">Arma tu ramo</a></nav>
+  </div>
+</footer>
+<canvas id="aire" aria-hidden="true" hidden></canvas>
+
+<script src="comun/base.js"></script>
+<script src="muro.js"></script>
+</body>
+</html>
