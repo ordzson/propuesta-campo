@@ -155,5 +155,6 @@ Promise.all(FLORES.map(D.brote)).then(() => {
   D.oye('ramo', o => { if (reducido || o?.tipo !== 'suma' || !o.desde) return; const r = o.desde, s = Math.min(r.width, 84); vuelos.push({ f: ramo.flores[o.i], x: r.left + r.width / 2, y: r.top + r.height * .4, s, a: () => mesa.pos(o.i) || { x: innerWidth * .3, y: 300, s } }); if (!va) va = requestAnimationFrame(vuela); });
 });
 D.opcionesRamo($('.mesa'));
+const pista = () => { $('#pista').style.visibility = ramo.flores.length ? '' : 'hidden'; }; D.oye('ramo', pista); pista();
 D.inicia();
 }
